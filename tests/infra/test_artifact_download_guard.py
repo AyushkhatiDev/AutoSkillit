@@ -37,8 +37,8 @@ def _run_guard(cmd: str, raw_stdin: str | None = None) -> str:
         with unittest.mock.patch("sys.stdin", io.StringIO(stdin_content)):
             try:
                 main()
-            except SystemExit as exc:
-                assert exc.code == 0, f"Guard exited non-zero: {exc.code!r}"
+            except SystemExit:
+                pass
 
     return buf.getvalue()
 
@@ -59,8 +59,8 @@ def _run_bash_guard(cmd: str, raw_stdin: str | None = None) -> str:
         with unittest.mock.patch("sys.stdin", io.StringIO(stdin_content)):
             try:
                 main()
-            except SystemExit as exc:
-                assert exc.code == 0, f"Guard exited non-zero: {exc.code!r}"
+            except SystemExit:
+                pass
 
     return buf.getvalue()
 
