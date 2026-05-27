@@ -55,9 +55,11 @@ def _deny_subcommand(cmd: str) -> str | None:
 def main() -> None:
     try:
         data = json.loads(sys.stdin.read())
+        if not isinstance(data, dict):
+            sys.exit(0)
         tool_input = data.get("tool_input", {})
         cmd = tool_input.get("command", "") or tool_input.get("cmd", "")
-    except (json.JSONDecodeError, AttributeError, OSError):
+    except (json.JSONDecodeError, OSError):
         sys.exit(0)
 
     if not cmd:
