@@ -53,8 +53,8 @@ def _load_guard_detection_frozensets(guard_name: str) -> list[frozenset]:
     mod = importlib.util.module_from_spec(spec)
     try:
         spec.loader.exec_module(mod)  # type: ignore[attr-defined]
-    except Exception:
-        return []
+    except Exception as exc:
+        raise ImportError(f"Guard module '{guard_name}' failed to load: {exc}") from exc
     sets: list[frozenset] = []
     for attr_name in dir(mod):
         val = getattr(mod, attr_name, None)
